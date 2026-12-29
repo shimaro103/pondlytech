@@ -1,9 +1,11 @@
 ---
-import { type Lang, langLabel, languages, t } from '../i18n/ui';
+import { type Lang, htmlLang, langLabel, languages, t } from '../i18n/ui';
 import { SITE } from '../lib/site';
 
-interface Props { lang: Lang; basePath?: string; }
-const { lang, basePath = '' } = Astro.props;
+interface Props { lang: Lang; basePath?: string; alternates?: Partial<Record<Lang, string>>; }
+const { lang, basePath = '', alternates = {} } = Astro.props;
+// Only offer locales that really exist for this page (falls back to prefix swap when none given, e.g. 404).
+const switchable = Object.keys(alternates).length ? languages.filter((l) => alternates[l]) : languages;
 const s = t(lang);
 const nav = [
   { href: `/${lang}/`, label: s.navHome, active: basePath === '' },
@@ -30,14 +32,15 @@ const nav = [
         </a>
       ))}
       <span class="w-px h-4 bg-line" aria-hidden="true"></span>
-      <div class="flex items-center gap-1" aria-label="Language">
-        {languages.map((l) => (
+      <div class="inline-flex items-center gap-0.5 border-2 border-ink bg-paper p-0.5" role="group" aria-label="Language switcher">
+        {switchable.map((l) => (
           <a
-            href={`/${l}/${basePath}`}
-            hreflang={l}
+            href={alternates[l] ?? `/${l}/${basePath}`}
+            hreflang={htmlLang[l]}
+            aria-current={l === lang ? 'true' : undefined}
             class:list={[
-              'px-1.5 py-0.5 text-xs pixel border border-transparent hover:border-ink',
-              l === lang ? 'bg-ink text-paper' : 'text-muted',
+              'px-2 py-0.5 text-xs pixel transition-colors',
+              l === lang ? 'bg-ink text-paper font-semibold' : 'text-muted hover:text-ink',
             ]}
           >
             {langLabel[l]}

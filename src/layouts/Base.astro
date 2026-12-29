@@ -44,7 +44,7 @@ const locales = Object.entries(alternates) as [Lang, string][];
     {locales.map(([l, p]) => (
       <link rel="alternate" hreflang={l === 'zh' ? 'zh-Hans' : l} href={new URL(p, SITE.url).href} />
     ))}
-    {locales.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en ?? canonicalPath, SITE.url).href} />}
+    {locales.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en ?? alternates.th ?? canonicalPath, SITE.url).href} />}
 
     <meta property="og:site_name" content={SITE.fullName} />
     <meta property="og:title" content={fullTitle} />
@@ -75,7 +75,7 @@ const locales = Object.entries(alternates) as [Lang, string][];
     ))}
   </head>
   <body class="min-h-screen flex flex-col">
-    <Header lang={lang} basePath={basePath} />
+    <Header lang={lang} basePath={basePath} alternates={alternates} />
     <main class="flex-1 w-full max-w-3xl mx-auto px-5 py-10">
       <slot />
     </main>

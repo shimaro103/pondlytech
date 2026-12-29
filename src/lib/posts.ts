@@ -18,6 +18,7 @@ export interface PostData {
   tags: string[];
   translationKey: string;
   draft: boolean;
+  translationStatus?: 'machine' | 'reviewed' | 'stale';
   faq?: FaqItem[];
 }
 
@@ -47,14 +48,25 @@ function toDate(value: unknown): Date | undefined {
   return Number.isNaN(d.valueOf()) ? undefined : d;
 }
 
+const SOURCE_LANG: Lang = 'th';
+
 export function getAllPosts(): Post[] {
   const posts: Post[] = [];
+  // A Translation cannot outlive its Source post: show en/zh only while a published Thai post shares the key.
+  const sourceKeys = new Set<string>();
+  for (const [path, raw] of Object.entries(yamlFiles)) {
+    const m = path.match(/\/src\/content\/posts\/([^/]+)\/([^/]+)\/index\.yaml$/);
+    if (!m || m[1] !== SOURCE_LANG) continue;
+    const d = (parse(raw) ?? {}) as Record<string, unknown>;
+    if (d.draft !== true) sourceKeys.add(String(d.translationKey || m[2]));
+  }
   for (const [path, raw] of Object.entries(yamlFiles)) {
     const match = path.match(/\/src\/content\/posts\/([^/]+)\/([^/]+)\/index\.yaml$/);
     if (!match) continue;
     const [, lang, slug] = match;
     const rawData = (parse(raw) ?? {}) as Record<string, unknown>;
     if (rawData.draft === true) continue;
+    if (lang !== SOURCE_LANG && !sourceKeys.has(String(rawData.translationKey || slug))) continue;
     const date = toDate(rawData.date) ?? new Date();
     const body = bodyFiles[`/src/content/posts/${lang}/${slug}/body.mdx`] ?? '';
     const faqRaw = rawData.faq as Array<Record<string, unknown>> | undefined;
@@ -65,8 +77,11 @@ export function getAllPosts(): Post[] {
       updated: toDate(rawData.updated),
       pillars: (Array.isArray(rawData.pillars) ? rawData.pillars : []) as Pillar[],
       tags: (Array.isArray(rawData.tags) ? rawData.tags : []).map(String),
-      translationKey: String(rawData.translationKey ?? slug),
+      translationKey: String(rawData.translationKey || slug),
       draft: false,
+      translationStatus: ['machine', 'reviewed', 'stale'].includes(String(rawData.translationStatus))
+        ? (rawData.translationStatus as PostData['translationStatus'])
+        : undefined,
       faq: Array.isArray(faqRaw)
         ? faqRaw.map((item) => ({ q: String(item.q ?? ''), a: String(item.a ?? '') }))
         : undefined,

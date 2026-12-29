@@ -1,4 +1,8 @@
 {
   "name": "pondlytech",
-  "kv_namespaces": [{ "binding": "QUESTIONS" }]
+  "kv_namespaces": [{ "binding": "QUESTIONS" }],
+  "routes": [
+    { "pattern": "pondlytech.com", "custom_domain": true },
+    { "pattern": "www.pondlytech.com", "custom_domain": true }
+  ]
 }

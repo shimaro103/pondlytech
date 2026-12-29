@@ -47,6 +47,16 @@ const localeCollection = (label: string, locale: 'en' | 'th' | 'zh') =>
     schema: locale === 'th' ? postSchema : { ...postSchema, translationStatus },
   });
 
+const entryText = (kind: string) => ({
+  title_th: fields.text({ label: 'Title · Thai (required)', validation: { isRequired: true } }),
+  title_en: fields.text({ label: 'Title · English' }),
+  title_zh: fields.text({ label: 'Title · Chinese' }),
+  desc_th: fields.text({ label: 'Description · Thai', multiline: true }),
+  desc_en: fields.text({ label: 'Description · English', multiline: true }),
+  desc_zh: fields.text({ label: 'Description · Chinese', multiline: true }),
+  year: fields.text({ label: 'Year', description: kind === 'timeline' ? 'Required: entries without a year are hidden' : 'Optional' }),
+});
+
 export default config({
   storage: {
     kind: 'github',
@@ -56,5 +66,22 @@ export default config({
     postsEn: localeCollection('Posts · English', 'en'),
     postsTh: localeCollection('Posts · Thai', 'th'),
     postsZh: localeCollection('Posts · Chinese', 'zh'),
+    works: collection({
+      label: 'Work',
+      path: 'src/content/works/*/',
+      slugField: 'title_th',
+      schema: {
+        ...entryText('work'),
+        status: fields.select({ label: 'Status', options: [{ label: 'Live', value: 'live' }, { label: 'Building', value: 'building' }, { label: 'Archived', value: 'archived' }], defaultValue: 'live' }),
+        url: fields.url({ label: 'Link (optional)' }),
+        order: fields.integer({ label: 'Order (higher first)', defaultValue: 0 }),
+      },
+    }),
+    timeline: collection({
+      label: 'Timeline',
+      path: 'src/content/timeline/*/',
+      slugField: 'title_th',
+      schema: entryText('timeline'),
+    }),
   },
 });

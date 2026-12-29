@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { languages, type Lang, t } from '../../i18n/ui';
+import { getTimeline } from '../../lib/entries';
 import { SITE } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -8,6 +9,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const s = t(lang);
+const timeline = getTimeline(lang);
 const alternates = Object.fromEntries(languages.map((l) => [l, `/${l}/about/`]));
 const jsonLd = [
   {
@@ -22,6 +24,19 @@ const jsonLd = [
 <Base lang={lang} title={`${s.aboutTitle} · ${s.siteName}`} description={s.aboutBody} canonicalPath={`/${lang}/about/`} basePath="about/" alternates={alternates} jsonLd={jsonLd}>
   <h1 class="text-3xl font-bold mb-6">{s.aboutTitle}</h1>
   <p class="text-lg leading-relaxed">{s.aboutBody}</p>
+  {timeline.length > 0 && (
+    <>
+      <h2 class="pixel text-xs text-muted mt-10 mb-3">{s.timelineTitle}</h2>
+      <ol class="border-l-2 border-line pl-5 space-y-4">
+        {timeline.map((e) => (
+          <li>
+            <p class="pixel text-xs text-accent">{e.year}</p>
+            <p>{e.title}</p>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
   <h2 class="pixel text-xs text-muted mt-10 mb-3">{s.subscribe}</h2>
   <ul class="flex flex-wrap gap-3">
     {SITE.socials.map((soc) => (

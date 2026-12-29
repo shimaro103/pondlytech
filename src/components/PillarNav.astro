@@ -1,0 +1,19 @@
+---
+import { t, type Lang } from '../i18n/ui';
+const { lang, active } = Astro.props as { lang: Lang; active?: string };
+const s = t(lang);
+const items = [
+  ['', s.catAll],
+  ['dev', s.pillarDev],
+  ['ai', s.pillarAi],
+  ['learning', s.pillarLearning],
+] as const;
+---
+<nav class="flex flex-wrap gap-2 mb-8 text-sm" aria-label="Categories">
+  {items.map(([key, label]) => (
+    <a
+      href={key ? `/${lang}/blog/category/${key}/` : `/${lang}/blog/`}
+      class:list={['border-2 border-ink px-3 py-1', (active ?? '') === key ? 'bg-ink text-white' : 'hover:bg-ink hover:text-white']}
+    >{label}</a>
+  ))}
+</nav>

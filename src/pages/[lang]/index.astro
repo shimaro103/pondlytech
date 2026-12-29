@@ -45,24 +45,24 @@ const jsonLd = [
   <section class="mt-10">
     <h2 class="pixel text-xs text-muted mb-4">{s.pillarsTitle}</h2>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="pixel-box p-4">
+      <a href={`/${lang}/blog/category/dev/`} class="pixel-box p-4 block hover:bg-white/60">
         <div class="flex items-center justify-between">
           <span class="font-semibold">{s.pillarDev}</span>
           <span class="pixel text-lg text-accent">{counts.dev}</span>
         </div>
-      </div>
-      <div class="pixel-box p-4">
+      </a>
+      <a href={`/${lang}/blog/category/ai/`} class="pixel-box p-4 block hover:bg-white/60">
         <div class="flex items-center justify-between">
           <span class="font-semibold">{s.pillarAi}</span>
           <span class="pixel text-lg text-accent">{counts.ai}</span>
         </div>
-      </div>
-      <div class="pixel-box p-4">
+      </a>
+      <a href={`/${lang}/blog/category/learning/`} class="pixel-box p-4 block hover:bg-white/60">
         <div class="flex items-center justify-between">
           <span class="font-semibold">{s.pillarLearning}</span>
           <span class="pixel text-lg text-accent">{counts.learning}</span>
         </div>
-      </div>
+      </a>
     </div>
   </section>
 

@@ -11,12 +11,39 @@ const lang = Astro.params.lang as Lang;
 const s = t(lang);
 const posts = (await getPosts(lang)).filter((p) => p.data.tags.includes('ask'));
 const youtube = SITE.socials.find((x) => x.url.includes('youtube.com'))?.url;
+const siteKey = import.meta.env.DEV ? '1x00000000000000000000AA' : SITE.turnstileSiteKey; // DEV uses Cloudflare's always-pass test key
 const alternates = Object.fromEntries(languages.map((l) => [l, `/${l}/ask/`]));
 ---
 <Base lang={lang} title={`${s.askTitle} · ${s.siteName}`} description={s.askBody} canonicalPath={`/${lang}/ask/`} basePath="ask/" alternates={alternates}>
   <h1 class="text-3xl font-bold mb-4">{s.askTitle}</h1>
   <p class="text-lg leading-relaxed mb-5">{s.askBody}</p>
   {youtube && <a href={youtube} class="pixel-box px-3 py-2 text-sm hover:text-accent transition-colors inline-block" rel="noopener" target="_blank">{s.askCta}</a>}
+  {siteKey && (
+    <>
+      <h2 class="pixel text-xs text-muted mt-10 mb-3">{s.askForm}</h2>
+      <form id="ask-form" class="space-y-3 max-w-xl" data-msg-ok={s.askThanks} data-msg-err={s.askError} data-msg-len={s.askLength} data-msg-rate={s.askRate}>
+        <label class="block text-sm" for="q">{s.askLabel}</label>
+        <textarea id="q" name="question" rows="4" minlength="10" maxlength="500" required class="w-full border-2 border-ink bg-card p-2"></textarea>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+        <input type="hidden" name="lang" value={lang} />
+        <div class="cf-turnstile" data-sitekey={siteKey}></div>
+        <button type="submit" class="pixel-box px-3 py-2 text-sm hover:text-accent transition-colors">{s.askSend}</button>
+        <p id="ask-status" class="text-sm text-muted" role="status"></p>
+      </form>
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <script is:inline>
+        const f = document.getElementById('ask-form');
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const st = document.getElementById('ask-status');
+          const r = await fetch('/api/ask', { method: 'POST', body: new FormData(f) }).catch(() => null);
+          const j = r ? await r.json().catch(() => ({})) : {};
+          st.textContent = j.ok ? f.dataset.msgOk : j.error === 'length' ? f.dataset.msgLen : j.error === 'rate' ? f.dataset.msgRate : f.dataset.msgErr;
+          if (j.ok) { f.reset(); if (window.turnstile) window.turnstile.reset(); }
+        });
+      </script>
+    </>
+  )}
   {posts.length === 0 && <p class="text-muted mt-8">{s.askEmpty}</p>}
   <ul class="space-y-6 mt-8">
     {posts.map((post) => (

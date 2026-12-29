@@ -1,0 +1,4 @@
+{
+  "name": "pondlytech",
+  "kv_namespaces": [{ "binding": "QUESTIONS" }]
+}

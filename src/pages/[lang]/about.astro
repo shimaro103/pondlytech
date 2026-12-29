@@ -32,6 +32,7 @@ const jsonLd = [
           <li>
             <p class="pixel text-xs text-accent">{e.year}</p>
             <p>{e.title}</p>
+            {e.url && <a class="text-sm text-accent underline" href={e.url} target="_blank" rel="noopener noreferrer">{s.viewArchive} →</a>}
           </li>
         ))}
       </ol>

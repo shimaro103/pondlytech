@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://pondlytech.com',
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
   adapter: cloudflare(),
   integrations: [
     mdx(),

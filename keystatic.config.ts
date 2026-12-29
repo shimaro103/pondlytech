@@ -36,12 +36,10 @@ const localeCollection = (label: string, locale: 'en' | 'th' | 'zh') =>
   });
 
 export default config({
-  storage: import.meta.env.DEV
-    ? { kind: 'local' }
-    : {
-        kind: 'github',
-        repo: { owner: 'shimaro103', name: 'pondlytech' },
-      },
+  storage: {
+    kind: 'github',
+    repo: { owner: 'shimaro103', name: 'pondlytech' },
+  },
   collections: {
     postsEn: localeCollection('Posts · English', 'en'),
     postsTh: localeCollection('Posts · Thai', 'th'),

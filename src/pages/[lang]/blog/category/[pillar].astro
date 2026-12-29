@@ -1,0 +1,23 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { languages, type Lang, t } from '../../../../i18n/ui';
+import { getPosts } from '../../../../lib/posts';
+import PostList from '../../../../components/PostList.astro';
+import PillarNav from '../../../../components/PillarNav.astro';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => (['dev', 'ai', 'learning'] as const).map((pillar) => ({ params: { lang, pillar } })));
+}
+const lang = Astro.params.lang as Lang;
+const pillar = Astro.params.pillar as 'dev' | 'ai' | 'learning';
+const s = t(lang);
+const label = { dev: s.pillarDev, ai: s.pillarAi, learning: s.pillarLearning }[pillar];
+const posts = (await getPosts(lang)).filter((p) => p.data.pillars.includes(pillar));
+const alternates = Object.fromEntries(languages.map((l) => [l, `/${l}/blog/category/${pillar}/`]));
+---
+<Base lang={lang} title={`${label} · ${s.navBlog} · ${s.siteName}`} canonicalPath={`/${lang}/blog/category/${pillar}/`} basePath={`blog/category/${pillar}/`} alternates={alternates}>
+  <h1 class="text-3xl font-bold mb-4">{s.navBlog}</h1>
+  <PillarNav {lang} active={pillar} />
+  {posts.length === 0 && <p class="text-muted">{s.noPosts}</p>}
+  <PostList {lang} {posts} />
+</Base>

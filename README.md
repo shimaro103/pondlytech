@@ -23,8 +23,8 @@ Frontmatter: `title`, `description`, `date`, `pillars` (`dev` | `ai` | `learning
 
 ## Deploy
 
-Cloudflare Pages connected to GitHub repo `shimaro103/pondlytech`.
-
-- Build command: `npm run build`
-- Output directory: `dist`
-- Domain: `pondlytech.com` (DNS on Cloudflare)
+- Live preview: https://pondlytech.pages.dev
+- Cloudflare Pages project: `pondlytech` (Direct Upload)
+- Auto deploy: GitHub Actions `.github/workflows/deploy.yml` on push to `main`
+  - Needs repository secret `CLOUDFLARE_API_TOKEN` (Cloudflare My Profile → API Tokens → template "Cloudflare Pages: Edit")
+- Custom domain: add `pondlytech.com` + `www.ponlytech.com` in Pages project Custom domains after DNS moves to Cloudflare

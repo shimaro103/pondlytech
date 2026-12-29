@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { languages, type Lang, t } from '../../i18n/ui';
+import { SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const alternates = Object.fromEntries(languages.map((l) => [l, `/${l}/about/`]));
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: SITE.author,
+    url: `${SITE.url}/${lang}/about/`,
+    sameAs: SITE.socials.filter((x) => !x.url.startsWith('mailto:')).map((x) => x.url),
+  },
+];
+---
+<Base lang={lang} title={`${s.aboutTitle} · ${s.siteName}`} description={s.aboutBody} canonicalPath={`/${lang}/about/`} basePath="about/" alternates={alternates} jsonLd={jsonLd}>
+  <h1 class="text-3xl font-bold mb-6">{s.aboutTitle}</h1>
+  <p class="text-lg leading-relaxed">{s.aboutBody}</p>
+  <h2 class="pixel text-xs text-muted mt-10 mb-3">{s.subscribe}</h2>
+  <ul class="flex flex-wrap gap-3">
+    {SITE.socials.map((soc) => (
+      <li>
+        <a href={soc.url} class="pixel-box px-3 py-2 text-sm hover:text-accent transition-colors inline-block" rel="me noopener" target={soc.url.startsWith('mailto:') ? undefined : '_blank'}>{soc.label}</a>
+      </li>
+    ))}
+  </ul>
+</Base>

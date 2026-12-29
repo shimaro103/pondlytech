@@ -1,0 +1,49 @@
+---
+import { type Lang, langLabel, languages, t } from '../i18n/ui';
+import { SITE } from '../lib/site';
+
+interface Props { lang: Lang; basePath?: string; }
+const { lang, basePath = '' } = Astro.props;
+const s = t(lang);
+const nav = [
+  { href: `/${lang}/`, label: s.navHome, active: basePath === '' },
+  { href: `/${lang}/blog/`, label: s.navBlog, active: basePath.startsWith('blog') },
+  { href: `/${lang}/about/`, label: s.navAbout, active: basePath.startsWith('about') },
+];
+---
+<header class="w-full border-b-2 border-ink bg-paper/90 backdrop-blur">
+  <div class="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+    <a href={`/${lang}/`} class="flex items-center gap-2 group">
+      <span class="inline-block w-3 h-3 bg-accent" aria-hidden="true"></span>
+      <span class="pixel text-sm font-bold tracking-wide group-hover:text-accent transition-colors">{SITE.name}</span>
+    </a>
+    <nav class="flex items-center gap-4 text-sm">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'hover:text-accent transition-colors',
+            item.active ? 'pixel-underline text-ink' : 'text-muted',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <span class="w-px h-4 bg-line" aria-hidden="true"></span>
+      <div class="flex items-center gap-1" aria-label="Language">
+        {languages.map((l) => (
+          <a
+            href={`/${l}/${basePath}`}
+            hreflang={l}
+            class:list={[
+              'px-1.5 py-0.5 text-xs pixel border border-transparent hover:border-ink',
+              l === lang ? 'bg-ink text-paper' : 'text-muted',
+            ]}
+          >
+            {langLabel[l]}
+          </a>
+        ))}
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,80 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { languages, type Lang, t } from '../../../i18n/ui';
+import { getPosts, getAlternates, postPath, postSlug } from '../../../lib/posts';
+import { SITE } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of languages) {
+    const posts = await getPosts(lang);
+    for (const post of posts) {
+      paths.push({
+        params: { lang, slug: postSlug(post.id) },
+        props: { post },
+      });
+    }
+  }
+  return paths;
+}
+
+const { post } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const { Content } = await render(post);
+const alternates = await getAlternates(post.data.translationKey);
+const canonicalPath = postPath(lang, post.id);
+const tags = post.data.tags;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.date.toISOString(),
+    dateModified: (post.data.updated ?? post.data.date).toISOString(),
+    inLanguage: lang,
+    mainEntityOfPage: `${SITE.url}${canonicalPath}`,
+    author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/${lang}/about/` },
+    publisher: { '@type': 'Organization', name: SITE.fullName, url: SITE.url },
+    ...(tags.length ? { keywords: tags.join(', ') } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: s.navHome, item: `${SITE.url}/${lang}/` },
+      { '@type': 'ListItem', position: 2, name: s.navBlog, item: `${SITE.url}/${lang}/blog/` },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: `${SITE.url}${canonicalPath}` },
+    ],
+  },
+];
+---
+<Base
+  lang={lang}
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={canonicalPath}
+  basePath={`blog/${postSlug(post.id)}/`}
+  alternates={alternates}
+  ogType="article"
+  article={{
+    published: post.data.date.toISOString(),
+    updated: post.data.updated?.toISOString(),
+    tags: [...tags],
+  }}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="mb-8">
+      <p class="pixel text-xs text-accent mb-3">{post.data.date.toISOString().slice(0, 10)}</p>
+      <h1 class="text-3xl sm:text-4xl font-bold leading-tight">{post.data.title}</h1>
+      <p class="text-lg text-muted mt-3">{post.data.description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

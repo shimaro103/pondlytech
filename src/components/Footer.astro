@@ -1,0 +1,23 @@
+---
+import { type Lang, t } from '../i18n/ui';
+import { SITE } from '../lib/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+<footer class="w-full border-t-2 border-ink mt-10">
+  <div class="max-w-3xl mx-auto px-5 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-muted">
+    <p>{s.footerNote}</p>
+    <div class="flex flex-wrap gap-3">
+      {SITE.socials.map((soc) => (
+        <a href={soc.url} class="hover:text-accent transition-colors" rel="me noopener" target={soc.url.startsWith('mailto:') ? undefined : '_blank'}>
+          {soc.label}
+        </a>
+      ))}
+    </div>
+  </div>
+  <div class="max-w-3xl mx-auto px-5 pb-6 text-xs text-muted">
+    <span class="pixel">© {new Date().getFullYear()} {SITE.fullName}</span>
+  </div>
+</footer>

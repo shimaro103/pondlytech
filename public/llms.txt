@@ -1,0 +1,20 @@
+# Pondly Tech
+
+> Pondly (Polly) writes about building with AI, developer tools, and learning in public. Pondlytech is the blog of a Thai solo builder and former programmer who works across Thai, English, and Chinese.
+
+## Pages
+- [Home](https://pondlytech.com/en/): latest posts and pillars
+- [Blog](https://pondlytech.com/en/blog/): all posts
+- [About](https://pondlytech.com/en/about/): who Pondly is and what she writes about
+
+## Languages
+- English (default): https://pondlytech.com/en/
+- Thai: https://pondlytech.com/th/
+- Chinese: https://pondlytech.com/zh/
+
+## Social
+- X: https://x.com/pondlytech
+- Instagram: https://instagram.com/pondlytech
+- TikTok: https://tiktok.com/@pondlytech
+- YouTube: https://youtube.com/@pondly_tech
+- Facebook: https://facebook.com/pondlytech

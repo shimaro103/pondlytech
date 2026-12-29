@@ -2,8 +2,10 @@
 import { type Lang, langLabel, languages, t } from '../i18n/ui';
 import { SITE } from '../lib/site';
 
-interface Props { lang: Lang; basePath?: string; }
-const { lang, basePath = '' } = Astro.props;
+interface Props { lang: Lang; basePath?: string; alternates?: Partial<Record<Lang, string>>; }
+const { lang, basePath = '', alternates = {} } = Astro.props;
+// Only offer locales that really exist for this page (falls back to prefix swap when none given, e.g. 404).
+const switchable = Object.keys(alternates).length ? languages.filter((l) => alternates[l]) : languages;
 const s = t(lang);
 const nav = [
   { href: `/${lang}/`, label: s.navHome, active: basePath === '' },
@@ -31,9 +33,9 @@ const nav = [
       ))}
       <span class="w-px h-4 bg-line" aria-hidden="true"></span>
       <div class="flex items-center gap-1" aria-label="Language">
-        {languages.map((l) => (
+        {switchable.map((l) => (
           <a
-            href={`/${l}/${basePath}`}
+            href={alternates[l] ?? `/${l}/${basePath}`}
             hreflang={l}
             class:list={[
               'px-1.5 py-0.5 text-xs pixel border border-transparent hover:border-ink',

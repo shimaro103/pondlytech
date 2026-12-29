@@ -28,11 +28,23 @@ const postSchema = {
   body: fields.mdx({ label: 'Body', extension: 'mdx' }),
 };
 
+const translationStatus = fields.select({
+  label: 'Translation status',
+  description: 'machine = unreviewed, reviewed = checked, stale = Thai source changed after translation',
+  options: [
+    { label: 'Machine translated', value: 'machine' },
+    { label: 'Reviewed', value: 'reviewed' },
+    { label: 'Stale (re-translate)', value: 'stale' },
+  ],
+  defaultValue: 'machine',
+});
+
+// Thai is the Source post; only EN/ZH are Translations and carry a status.
 const localeCollection = (label: string, locale: 'en' | 'th' | 'zh') =>
   collection({
     label,
     path: `src/content/posts/${locale}/*`,
-    schema: postSchema,
+    schema: locale === 'th' ? postSchema : { ...postSchema, translationStatus },
   });
 
 export default config({

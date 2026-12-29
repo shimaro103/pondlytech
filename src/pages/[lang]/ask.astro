@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { languages, type Lang, t } from '../../i18n/ui';
+import { getPosts, postPath } from '../../lib/posts';
+import { SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const posts = (await getPosts(lang)).filter((p) => p.data.tags.includes('ask'));
+const youtube = SITE.socials.find((x) => x.url.includes('youtube.com'))?.url;
+const alternates = Object.fromEntries(languages.map((l) => [l, `/${l}/ask/`]));
+---
+<Base lang={lang} title={`${s.askTitle} · ${s.siteName}`} description={s.askBody} canonicalPath={`/${lang}/ask/`} basePath="ask/" alternates={alternates}>
+  <h1 class="text-3xl font-bold mb-4">{s.askTitle}</h1>
+  <p class="text-lg leading-relaxed mb-5">{s.askBody}</p>
+  {youtube && <a href={youtube} class="pixel-box px-3 py-2 text-sm hover:text-accent transition-colors inline-block" rel="noopener" target="_blank">{s.askCta}</a>}
+  {posts.length === 0 && <p class="text-muted mt-8">{s.askEmpty}</p>}
+  <ul class="space-y-6 mt-8">
+    {posts.map((post) => (
+      <li class="border-b border-line pb-6">
+        <a href={postPath(lang, post.id)} class="group block">
+          <h2 class="text-2xl font-semibold group-hover:text-accent transition-colors">{post.data.title}</h2>
+          <p class="text-muted mt-1">{post.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

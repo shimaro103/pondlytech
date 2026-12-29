@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { languages, type Lang, t } from '../../i18n/ui';
+import { getWorks } from '../../lib/entries';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const works = getWorks(lang);
+const alternates = Object.fromEntries(languages.map((l) => [l, `/${l}/work/`]));
+---
+<Base lang={lang} title={`${s.workTitle} · ${s.siteName}`} canonicalPath={`/${lang}/work/`} basePath="work/" alternates={alternates}>
+  <h1 class="text-3xl font-bold mb-8">{s.workTitle}</h1>
+  {works.length === 0 && <p class="text-muted">{s.emptyList}</p>}
+  <ul class="grid gap-5 sm:grid-cols-2">
+    {works.map((w) => (
+      <li class="pixel-box p-4">
+        <h2 class="text-xl font-semibold">
+          {w.url ? <a href={w.url} class="hover:text-accent transition-colors" rel="noopener" target="_blank">{w.title}</a> : w.title}
+        </h2>
+        {w.desc && <p class="text-muted mt-2">{w.desc}</p>}
+        <p class="pixel text-xs text-muted mt-3">{[w.year, w.status].filter(Boolean).join(' · ')}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

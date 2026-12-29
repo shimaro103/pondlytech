@@ -12,10 +12,14 @@
 - **Slug** — ชื่อท้าย URL ของโพสต์ ใช้ตัวเดียวกันทุก Locale (อังกฤษ kebab-case)
 - **translationStatus** — สถานะของ Translation: `machine` (แปลแล้วยังไม่ตรวจ), `reviewed` (ตรวจแล้ว) หรือ `stale` (Source post ถูกแก้หลังแปล ยังโชว์อยู่จนกว่าจะแปลใหม่)
 - **Locale-only listing** — รายการโพสต์ของแต่ละ Locale โชว์เฉพาะโพสต์ที่มีฉบับในภาษานั้นจริง ไม่ปนภาษา และปุ่มสลับภาษากับ hreflang โชว์เฉพาะ Locale ที่มีจริง
+- **Work** — หนึ่งชิ้นผลงานที่ Pondly เลือกโชว์เป็นสาธารณะ (เว็บ/แอป/เครื่องมือ/คลิปเด่น/คอร์ส) แสดงเป็นการ์ดในหน้า Work ไม่มีหน้ารายละเอียดต่อชิ้น ไม่ใช่ Post
+- **Timeline** — เส้นเวลาเส้นทางของ Pondly (หมุดหมายเรียงตามปี) แสดงเป็นส่วนหนึ่งของหน้า About ไม่ใช่เส้นเวลาของโพสต์
+- **Ask Series** — ซีรีส์คลิป "ใครติดอะไร" ในช่องเดิม (`@pondly_tech`, IG, TikTok) ที่ Pondly ตอบคำถามผู้ชม แต่ละตอนเป็น Post ธรรมดาที่มี Embed และ tag `ask` รวมอยู่ในหน้า `/ask/` คำถามมาจากคอมเมนต์ในช่องโซเชียลเท่านั้น ไม่มีฟอร์มหรือช่องรับคำถามบนเว็บ หน้า `/ask/` ชี้ไปช่องโซเชียลให้คนไปคอมเมนต์ Pondly คัดคำถามเองก่อนขึ้นเป็นตอน
+- **Disclosure rule** — กติกากลางของเนื้อหาสาธารณะ (Work, Timeline, Ask Series, Post): ไม่ลงตัวเลขรายได้/ยอดขายจนกว่าจะตรวจแล้ว, ไม่ลงแหล่งสินค้า/ซัพพลายเออร์, ไม่ระบุชื่อแบรนด์หรือลูกค้า, ไม่ลงชื่อหรือ handle ของคนถามโดยไม่ได้รับความยินยอม
 - **Embed** — คลิป YouTube/IG/TikTok ที่ฝังอยู่ในโพสต์ ไม่มี content type แยกสำหรับวิดีโอ
 - **Pillar (เสาเนื้อหา)** — หมวดเนื้อหา 3 เสา: `dev` (Dev & tools), `ai` (AI & productivity), `learning` (Learning notes)
 - **translationKey** — คีย์ที่ผูก Source post กับ Translation ของเรื่องเดียวกันเข้าด้วยกัน ใช้สร้าง hreflang และปุ่มสลับภาษา
 - **AEO (Answer Engine Optimization)** — ทำให้เนื้อหาถูกหยิบไปตอบใน search/voice assistant: Q&A block ท้ายโพสต์, structured data
 - **GEO (Generative Engine Optimization)** — ทำให้เนื้อหาถูกอ้างอิงในคำตอบของ AI: `llms.txt`, robots เปิดให้ AI crawlers, Person/BlogPosting JSON-LD
 - **Admin (หลังบ้าน)** — Keystatic ที่ `/keystatic` เขียนโพสต์ผ่านเว็บแล้วบันทึกลง GitHub สิทธิ์เขียนคุมที่ GitHub login ไม่มีชั้น Cloudflare Access
-- **Pixel accent** — ลูกเล่นภาพสไตล์เกมยุคก่อน (ฟอนต์ Silkscreen, ไอคอน/เส้น pixel, accent แดง) ใช้บางจุด ไม่รบกวนการอ่าน
+- **Pixel accent** — ลูกเล่นภาพสไตล์เกมยุคก่อน (ฟอนต์ Silkscreen, ไอคอน/เส้น pixel, accent ฟ้า) ใช้บางจุด ไม่รบกวนการอ่าน

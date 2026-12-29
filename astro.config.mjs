@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://pondlytech.com',
   trailingSlash: 'ignore',
-  adapter: cloudflare(),
+  ...(process.env.NODE_ENV === 'production' ? { adapter: cloudflare() } : {}),
   integrations: [
     mdx(),
     react(),

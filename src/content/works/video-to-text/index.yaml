@@ -1,0 +1,7 @@
+title_th: "ระบบแปลงวิดีโอเป็นข้อความอัตโนมัติ"
+title_en: "Automated video-to-text pipeline"
+title_zh: "视频自动转文字系统"
+desc_th: "ระบบถอดเสียงจากวิดีโอเป็นข้อความโดยอัตโนมัติ"
+desc_en: "A pipeline that turns video into text automatically."
+desc_zh: "自动把视频转成文字的流程。"
+order: 9

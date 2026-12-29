@@ -1,11 +1,89 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { parse } from 'yaml';
+import { marked } from 'marked';
 import type { Lang } from '../i18n/ui';
 
-export type Post = CollectionEntry<'posts'>;
+export type Pillar = 'dev' | 'ai' | 'learning';
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface PostData {
+  title: string;
+  description: string;
+  date: Date;
+  updated?: Date;
+  pillars: Pillar[];
+  tags: string[];
+  translationKey: string;
+  draft: boolean;
+  faq?: FaqItem[];
+}
+
+export interface Post {
+  id: string; // lang/slug
+  lang: Lang;
+  slug: string;
+  data: PostData;
+  html: string;
+}
+
+const yamlFiles = import.meta.glob('/src/content/posts/*/*/index.yaml', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>;
+
+const bodyFiles = import.meta.glob('/src/content/posts/*/*/body.mdx', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>;
+
+function toDate(value: unknown): Date | undefined {
+  if (!value) return undefined;
+  const d = value instanceof Date ? value : new Date(String(value));
+  return Number.isNaN(d.valueOf()) ? undefined : d;
+}
+
+export function getAllPosts(): Post[] {
+  const posts: Post[] = [];
+  for (const [path, raw] of Object.entries(yamlFiles)) {
+    const match = path.match(/\/src\/content\/posts\/([^/]+)\/([^/]+)\/index\.yaml$/);
+    if (!match) continue;
+    const [, lang, slug] = match;
+    const rawData = (parse(raw) ?? {}) as Record<string, unknown>;
+    if (rawData.draft === true) continue;
+    const date = toDate(rawData.date) ?? new Date();
+    const body = bodyFiles[`/src/content/posts/${lang}/${slug}/body.mdx`] ?? '';
+    const faqRaw = rawData.faq as Array<Record<string, unknown>> | undefined;
+    const data: PostData = {
+      title: String(rawData.title ?? slug),
+      description: String(rawData.description ?? ''),
+      date,
+      updated: toDate(rawData.updated),
+      pillars: (Array.isArray(rawData.pillars) ? rawData.pillars : []) as Pillar[],
+      tags: (Array.isArray(rawData.tags) ? rawData.tags : []).map(String),
+      translationKey: String(rawData.translationKey ?? slug),
+      draft: false,
+      faq: Array.isArray(faqRaw)
+        ? faqRaw.map((item) => ({ q: String(item.q ?? ''), a: String(item.a ?? '') }))
+        : undefined,
+    };
+    posts.push({
+      id: `${lang}/${slug}`,
+      lang: lang as Lang,
+      slug,
+      data,
+      html: marked.parse(body, { async: false }) as string,
+    });
+  }
+  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
 
 export async function getPosts(lang: Lang): Promise<Post[]> {
-  const all = await getCollection('posts', (p) => !p.data.draft && p.id.startsWith(lang + '/'));
-  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return getAllPosts().filter((p) => p.lang === lang);
 }
 
 export function postSlug(id: string): string {
@@ -17,11 +95,9 @@ export function postPath(lang: Lang, id: string): string {
 }
 
 export async function getAlternates(translationKey: string): Promise<Partial<Record<Lang, string>>> {
-  const all = await getCollection('posts', (p) => !p.data.draft && p.data.translationKey === translationKey);
   const out: Partial<Record<Lang, string>> = {};
-  for (const p of all) {
-    const lang = p.id.split('/')[0] as Lang;
-    out[lang] = postPath(lang, p.id);
+  for (const p of getAllPosts()) {
+    if (p.data.translationKey === translationKey) out[p.lang] = postPath(p.lang, p.id);
   }
   return out;
 }

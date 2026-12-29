@@ -1,8 +1,7 @@
 ---
-import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { languages, type Lang, t } from '../../../i18n/ui';
-import { getPosts, getAlternates, postPath, postSlug } from '../../../lib/posts';
+import { getPosts, getAlternates, postPath } from '../../../lib/posts';
 import { SITE } from '../../../lib/site';
 
 export async function getStaticPaths() {
@@ -11,7 +10,7 @@ export async function getStaticPaths() {
     const posts = await getPosts(lang);
     for (const post of posts) {
       paths.push({
-        params: { lang, slug: postSlug(post.id) },
+        params: { lang, slug: post.slug },
         props: { post },
       });
     }
@@ -22,7 +21,6 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const lang = Astro.params.lang as Lang;
 const s = t(lang);
-const { Content } = await render(post);
 const alternates = await getAlternates(post.data.translationKey);
 const canonicalPath = postPath(lang, post.id);
 const tags = post.data.tags;
@@ -70,7 +68,7 @@ const jsonLd = [
   title={post.data.title}
   description={post.data.description}
   canonicalPath={canonicalPath}
-  basePath={`blog/${postSlug(post.id)}/`}
+  basePath={`blog/${post.slug}/`}
   alternates={alternates}
   ogType="article"
   article={{
@@ -86,9 +84,7 @@ const jsonLd = [
       <h1 class="text-3xl sm:text-4xl font-bold leading-tight">{post.data.title}</h1>
       <p class="text-lg text-muted mt-3">{post.data.description}</p>
     </header>
-    <div class="prose">
-      <Content />
-    </div>
+    <div class="prose" set:html={post.html} />
     {post.data.faq && post.data.faq.length > 0 && (
       <section class="mt-12 border-t-2 border-ink pt-6">
         <h2 class="pixel text-xs text-muted mb-4">Q&A</h2>

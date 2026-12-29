@@ -1,13 +1,19 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
+import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://pondlytech.com',
   trailingSlash: 'always',
+  adapter: cloudflare(),
   integrations: [
     mdx(),
+    react(),
+    keystatic(),
     sitemap({
       i18n: {
         defaultLocale: 'en',

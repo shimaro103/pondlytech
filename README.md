@@ -21,10 +21,23 @@ Create three files with the same `translationKey`:
 
 Frontmatter: `title`, `description`, `date`, `pillars` (`dev` | `ai` | `learning`), `tags`, `translationKey`, optional `draft`.
 
+## Admin (Keystatic)
+
+- Local: `npm run dev` then open `/keystatic/` (astra dev runs as daemon in Astro 7: `npx astro dev stop` to stop)
+- Production: `/keystatic/` on the deployed Worker needs Keystatic Cloud env vars (KEYSTATIC_GITHUB_CLIENT_ID, KEYSTATIC_GITHUB_CLIENT_SECRET, KEYSTATIC_SECRET, PUBLIC_KEYSTATIC_GITHUB_APP_SLUG)
+
+## Content layout
+
+Each post is a folder per locale (Keystatic format):
+
+```
+src/content/posts/<lang>/<slug>/index.yaml   # title, description, date, pillars, tags, translationKey, draft, faq
+src/content/posts/<lang>/<slug>/body.mdx      # markdown body
+```
+
 ## Deploy
 
-- Live preview: https://pondlytech.pages.dev
-- Cloudflare Pages project: `pondlytech` (Direct Upload)
-- Auto deploy: GitHub Actions `.github/workflows/deploy.yml` on push to `main`
-  - Needs repository secret `CLOUDFLARE_API_TOKEN` (Cloudflare My Profile → API Tokens → template "Cloudflare Pages: Edit")
-- Custom domain: add `pondlytech.com` + `www.pondlytech.com` in Pages project Custom domains after DNS moves to Cloudflare
+- Worker: `npx wrangler deploy` (or `npm run deploy`) -> https://pondlytech.pondlytech.workers.dev
+- GitHub Actions: `.github/workflows/deploy.yml` deploys the Worker on push to `main` (needs repo secret `CLOUDFLARE_API_TOKEN`)
+- Old Pages static site: https://pondlytech.pages.dev (kept until Worker verified)
+- Custom domain: add `pondlytech.com` to the Worker after DNS moves to Cloudflare

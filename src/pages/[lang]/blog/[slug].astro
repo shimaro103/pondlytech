@@ -24,6 +24,13 @@ const s = t(lang);
 const alternates = await getAlternates(post.data.translationKey);
 const canonicalPath = postPath(lang, post.id);
 const tags = post.data.tags;
+const url = encodeURIComponent(`${SITE.url}${canonicalPath}`);
+const text = encodeURIComponent(post.data.title);
+const shares = [
+  ['X', `https://twitter.com/intent/tweet?url=${url}&text=${text}`],
+  ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${url}`],
+  ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${url}`],
+];
 
 const jsonLd = [
   {
@@ -98,5 +105,21 @@ const jsonLd = [
         </dl>
       </section>
     )}
+    <section class="mt-12 border-t-2 border-ink pt-6">
+      <h2 class="pixel text-xs text-muted mb-3">{s.shareTitle}</h2>
+      <div class="flex flex-wrap gap-3 text-sm">
+        {shares.map(([name, href]) => (
+          <a class="border-2 border-ink px-3 py-1 hover:bg-ink hover:text-white" href={href} target="_blank" rel="noopener noreferrer">{name}</a>
+        ))}
+        <button type="button" id="copy-link" class="border-2 border-ink px-3 py-1 hover:bg-ink hover:text-white" data-url={`${SITE.url}${canonicalPath}`} data-done={s.shareCopied}>{s.shareCopy}</button>
+      </div>
+      <p class="mt-4"><a class="text-accent underline" href={`/${lang}/ask/`}>{s.suggestCta}</a></p>
+    </section>
+    <script is:inline>
+      document.getElementById('copy-link')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard.writeText(b.dataset.url).then(() => { const o = b.textContent; b.textContent = b.dataset.done; setTimeout(() => (b.textContent = o), 1500); });
+      });
+    </script>
   </article>
 </Base>

@@ -55,6 +55,7 @@ const entryText = (kind: string) => ({
   desc_en: fields.text({ label: 'Description · English', multiline: true }),
   desc_zh: fields.text({ label: 'Description · Chinese', multiline: true }),
   year: fields.text({ label: 'Year', description: kind === 'timeline' ? 'Required: entries without a year are hidden' : 'Optional' }),
+  ...(kind === 'timeline' ? { url: fields.url({ label: 'Link (e.g. Internet Archive capture)' }) } : {}),
 });
 
 export default config({

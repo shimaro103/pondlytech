@@ -41,6 +41,19 @@ const jsonLd = [
     publisher: { '@type': 'Organization', name: SITE.fullName, url: SITE.url },
     ...(tags.length ? { keywords: tags.join(', ') } : {}),
   },
+  ...(post.data.faq?.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: post.data.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        },
+      ]
+    : []),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -76,5 +89,18 @@ const jsonLd = [
     <div class="prose">
       <Content />
     </div>
+    {post.data.faq && post.data.faq.length > 0 && (
+      <section class="mt-12 border-t-2 border-ink pt-6">
+        <h2 class="pixel text-xs text-muted mb-4">Q&A</h2>
+        <dl class="space-y-5">
+          {post.data.faq.map((item) => (
+            <div>
+              <dt class="font-semibold">{item.q}</dt>
+              <dd class="text-muted mt-1">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
   </article>
 </Base>

@@ -27,4 +27,4 @@ Frontmatter: `title`, `description`, `date`, `pillars` (`dev` | `ai` | `learning
 - Cloudflare Pages project: `pondlytech` (Direct Upload)
 - Auto deploy: GitHub Actions `.github/workflows/deploy.yml` on push to `main`
   - Needs repository secret `CLOUDFLARE_API_TOKEN` (Cloudflare My Profile → API Tokens → template "Cloudflare Pages: Edit")
-- Custom domain: add `pondlytech.com` + `www.ponlytech.com` in Pages project Custom domains after DNS moves to Cloudflare
+- Custom domain: add `pondlytech.com` + `www.pondlytech.com` in Pages project Custom domains after DNS moves to Cloudflare

@@ -1,0 +1,6 @@
+title: "ไดอารี่: ลองลดค่า Claude ด้วย Pi + DeepSeek และ Hermes ยังไม่สำเร็จ"
+description: "บันทึกจริงจากเมื่อวาน ลองหาทางไม่จ่าย Claude โดยใช้ Pi กับ DeepSeek และลอง Hermes แทน Grok ผลคือยังไม่ได้ เลยกลับมาจ่าย Claude $20 กับ Grok ต่อ"
+date: 2026-12-29
+pillars: ["learning"]
+tags: ["diary", "ai-tools", "cost"]
+translationKey: "diary-cut-claude-cost"

@@ -5,7 +5,7 @@ export const SITE = {
   handles: 'pondlytech',
   author: 'Pondly',
   // Public Turnstile site key (safe to publish). Empty = the Ask form is hidden in production.
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAHIzV5ZjsqsjnNwv',
   email: 'info.origamipolly@gmail.com',
   socials: [
     { label: 'X', url: 'https://x.com/pondlytech' },
